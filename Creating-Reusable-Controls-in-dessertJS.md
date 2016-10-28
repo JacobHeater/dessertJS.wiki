@@ -103,3 +103,38 @@ We've registered the component with the application now, but we still haven't lo
   });
 })();
 ```
+
+To tie it all together, and see how we can use the newly created component in our view, see the example HTML snippet below.
+
+```html
+<div dsrt-view="view">
+  <div dsrt-component="sampleComponent" id="sample"></div>
+</div>
+```
+
+Because components get loaded into a `components` hash table in the view, you must give your component instance an Id that will be used to identify it in the view `components` hash table. Let's see an example controller below that shows how to interact with our sample instance of the sampleComponent component.
+
+```javascript
+//Assuming we're still working in the app context above.
+
+app
+.module("sample")
+.controller("sampleController", function() {
+  var _view;
+
+  this.scope = function($scope) {
+    _view = $scope.view;
+  };
+
+  this.init = function() {
+    _view.components.sample.resolve(function() {
+      //Components are loaded asynchronously - the .resolve() call allows us to set
+      //a listener for when the component notifies us that it is fully loaded.
+      //Once our calllback gets executed, the component is fully loaded.
+ 
+      //Now we have access to the component API!
+      this.setValue("I am fully loaded!!!");
+    });
+  };
+});
+```
