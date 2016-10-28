@@ -138,3 +138,5 @@ app
   };
 });
 ```
+
+Components are highly-reusable pieces of functionality that are very handy when we want to reuse a segment of functionality consistently with a common API. They are also handy because constructing instances is very easy to do, and only requires one line of HTML to do so. All of the functionality you get for one line of HTML is extremely handy, considering that we have fully encapsulated our functionality into a reusable class.
