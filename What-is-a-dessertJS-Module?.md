@@ -57,3 +57,35 @@ An example of where you could use a module to house multiple controllers is in t
   });
 })();
 ```
+
+Looking at the above JavaScript code, we can see that the `"authentication"` module houses two controllers that are related to authentication. The two controllers now share the same module scope. That doesn't mean, however, from the HTML perspective, that we always have to bring in the two controllers every time we want to use one of those controllers. Let's take a look at how we can import one of those controllers in the HTML below.
+
+```html
+<!doctype html>
+
+<html lang="en-us">
+  
+  <head>
+    <title>dessertJS by Example</title>
+    <meta charset="utf-8">
+  </head>
+
+  <!-- dsrt-app is the application import directive -->
+  <body dsrt-app="sample">
+    <!-- dsrt-module is the module import directive -->
+    <div dsrt-module="authentication">
+      <!-- dsrt-controller is the controller import directive -->
+      <div dsrt-controller="loginController">
+        <!-- dsrt-view is the view area directive -->
+        <div dsrt-view="login">
+          <!-- dsrt-src is a directive that indicates HTML should be loaded asynchronously. -->
+          <div dsrt-src="/partials/login"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+</html>
+```
+
+The example above, while simplified intentionally, should give a good sense of how scoping works with dessertJS. When the framework begins parsing the HTML and initializing working through each of the directives, the application will be initialized first, followed by modules, followed by controllers, followed by views. Any HTML that needs to be loaded in asynchronously will be done before any view parsing begins.
