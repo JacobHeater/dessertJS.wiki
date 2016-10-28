@@ -1,5 +1,7 @@
 # dessertJS
 
+*A light-weight, super-charged, easy-to-use, highly-configurable MVC framework for the web!*
+
 ***
 
 ## Introduction
@@ -24,17 +26,38 @@ dessertJS controllers are singletons. This has obvious memory benefits. Being th
 
 The definition of a scope in dessertJS is straightforward, and by nature, the scoping that is put in place is intended to be modular in nature, and not scoped by the page, or route. The page is obviously the parent most context in the scope, but modules in dessertJS can be very heavy or granular depending on the implementation.
 
-Here's a tree example for clarity:
+Here's a json example for clarity:
 
-Page
-  -> Module
-    -> Controller
-      -> View
-    -> Controller
-      -> View  
-  -> Module
-    -> Controller
-      -> View
+```json
+{
+	"page": {
+		"module1": {
+			"controller1": {
+				"view": "view"
+			},
+			"controller2": {
+				"view": "view"
+			}
+		},
+		"module2": {
+			"controller1": {
+				"view": "view"
+			}
+		}
+	}
+}
+```
 
 In the example above, the page has two modules. One module has two controllers, and the other module has only one controller. The nature of modules is to encapsulate functionality, so that those modules can be shared across multiple pages.
 
+## View Templating
+
+View templating is not dependent on any third party libraries and is entirely configurable for your application, should you decide that you would like to enable view templating at all. dessertJS uses Inversion of Control (IOC) to allow for customization of providers for jQuery and View Templating. If you want to use mustache, you can. You just need to implement the common interface to tell dessert how to bind templates to their data, and you're good to go. 
+
+## Size Matters
+
+dessertJS minified is only ***23 KB!*** It's super lightweight!
+
+## Routing is a Breeze
+
+In dessertJS, you don't need to specify routes in the application. It works out of the box. You just need to tell dessertJS where your views live, and it will build out routes relative to those views. Because controllers are initialized based on dedicated attributes that dessert understands, you don't need to do any route mapping. 
